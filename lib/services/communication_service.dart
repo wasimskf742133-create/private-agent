@@ -1,3 +1,4 @@
+import 'package:android_intent_plus/android_intent.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'contacts_service.dart';
 
@@ -23,7 +24,7 @@ class CommunicationService {
     try {
       final uri = Uri(scheme: 'tel', path: number);
       if (await canLaunchUrl(uri)) {
-        await launchUrl(uri);
+      await AndroidIntent(action: 'android.intent.action.CALL', data: uri.toString()).launch();
         return 'Calling $number${contactName != null ? ' ($contactName)' : ''}...';
       }
       return 'Cannot make calls on this device.';
